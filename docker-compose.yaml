@@ -11,7 +11,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
-      - app-network
+      - fcs-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -38,7 +38,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
     networks:
-      - app-network
+      - fcs-network
 
   seaweedfs:
     image: chrislusf/seaweedfs:4.47
@@ -55,7 +55,7 @@ services:
       - seaweedfs-data:/data
       - ./security.toml:/etc/seaweedfs/security.toml:ro   # монтируем ключ
     networks:
-      - app-network
+      - fcs-network
     healthcheck:
       test: ["CMD", "curl", "--fail", "-I", "http://localhost:9333/cluster/healthz"]
       interval: 5s
@@ -89,12 +89,12 @@ services:
       SEAWEEDFS_SECRET_KEY: seaweedfsadmin
       SEAWEEDFS_BUCKET: files
     networks:
-      - app-network
+      - fcs-network
 
 volumes:
   seaweedfs-data:
   postgres-data:
 
 networks:
-  app-network:
-    driver: bridge
+  fcs-network:
+    external: true

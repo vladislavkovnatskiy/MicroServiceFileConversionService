@@ -54,8 +54,8 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
-  main:
-    web-application-type: none
+#  main:
+#    web-application-type: none
   jpa:
     show-sql: true
     hibernate:
@@ -71,3 +71,8 @@ spring:
     username: ${app.postgres.username}
     password: ${app.postgres.password}
     driver-class-name: org.postgresql.Driver
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/   # имя сервиса в compose
